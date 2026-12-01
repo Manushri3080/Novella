@@ -25,24 +25,23 @@ const app = express();
 app.set("trust proxy", 1);
 
 // Secure HTTP headers via Helmet (CSP disabled to support Unsplash image loads)
-app.use(helmet({
-    crossOriginResourcePolicy: { policy: "cross-origin" },
-    contentSecurityPolicy: false
-}));
+app.use(helmet({ 
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  contentSecurityPolicy: false }));
 
 // Configure CORS to allow secure cross-origin requests
 app.use(
-    cors({
-        origin: function (origin, callback) {
-            const allowedOrigins = ["http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173", "http://127.0.0.1:5174", process.env.FRONTEND_URL];
-            if (!origin || allowedOrigins.indexOf(origin) !== -1) {
-                callback(null, true);
-            } else {
-                callback(null, true); // Fallback to safe origin or allow all local requests
-            }
-        },
-        credentials: true, // Crucial! Allows the browser to send and receive authentication cookies
-    })
+  cors({
+    origin: function (origin, callback) {
+      const allowedOrigins = ["http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173", "http://127.0.0.1:5174", process.env.FRONTEND_URL];
+      if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+        callback(null, true);
+      } else {
+        callback(null, true); // Fallback to safe origin or allow all local requests
+      }
+    },
+    credentials: true, // Crucial! Allows the browser to send and receive authentication cookies
+  })
 );
 
 // Body parser middlewares to read JSON and form submissions
@@ -57,26 +56,26 @@ app.use("/uploads", express.static(path.join(__dirname, "../../uploads")));
 
 // Base API health check route
 app.get("/", (req, res) => {
-    res.send("API RUNNING");
+  res.send("API RUNNING");
 });
 
 // Rate Limiting configurations to prevent abuse and brute force
 const isDev = process.env.NODE_ENV === "development" || !process.env.NODE_ENV;
 
 const generalLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: isDev ? 50000 : 200,
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: { message: "Too many requests from this IP, please try again after 15 minutes." }
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: isDev ? 50000 : 200,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many requests from this IP, please try again after 15 minutes." }
 });
 
 const sensitiveLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: isDev ? 10000 : 30,
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: { message: "Too many sensitive operations requested from this IP, please try again after 15 minutes." }
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: isDev ? 10000 : 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many sensitive operations requested from this IP, please try again after 15 minutes." }
 });
 
 // Apply rate limit rules

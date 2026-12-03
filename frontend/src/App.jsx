@@ -1,42 +1,114 @@
-
-import { Link, Route, Routes } from 'react-router'
+import { useState } from 'react'
+import { Routes } from 'react-router-dom'
+import { BrowserRouter, Route } from 'react-router-dom'
 import Navbar from './components/common/Navbar'
 import Footer from './components/common/Footer'
 import Home from './pages/Home/Home'
-
-
-function PlaceholderPage({ title }) {
-  return <h1>{title} Page - Coming Soon</h1>
-}
-
-function NotFound() {
-  return <h1>404 - Page Not Found</h1>
-}
+import ShopPage from './pages/Shop/ShopPage'
+import ShopCategoryPage from './pages/ShopCategory/ShopCategoryPage'
+import SpacePage from './pages/Space/SpacePage'
+import SpaceDetailPage from './pages/Space/SpaceDetailPage'
+import CollectionPage from './pages/Collection/CollectionPage'
+import CollectionDetailPage from './pages/Collection/CollectionDetailPage'
+import AboutPage from './pages/About/AboutPage'
+import ContactPage from './pages/Contact/ContactPage'
+import ProductDetailPage from './pages/Product/ProductDetailPage'
+import WishlistPage from './pages/Wishlist/WishlistPage'
+import CartPage from './pages/Cart/CartPage'
+import LoginPage from './pages/Login/LoginPage'
+import RegisterPage from './pages/Register/RegisterPage'
+import ForgotPasswordPage from './pages/ForgotPassword/ForgotPasswordPage'
+import ResetPasswordPage from './pages/ResetPassword/ResetPasswordPage'
+import ProfilePage from './pages/Profile/ProfilePage'
+import CheckoutPage from './pages/Checkout/CheckoutPage'
+import OrderSuccessPage from './pages/OrderSuccess/OrderSuccessPage'
+import OrderDetailPage from './pages/Order/OrderDetailPage'
+import CartDrawer from './components/cart/CartDrawer'
+import AdminPage from './pages/Admin/AdminPage'
+import ProtectedRoute from './components/common/ProtectedRoute'
+import GlobalAIAssistant from './components/shop/GlobalAIAssistant'
 
 function App() {
   return (
-    <div className="min-h-screen bg-stone-100 text-stone-800">
-      <Navbar />
+    <Routes>
+      {/* Fullscreen Admin Route (No Navbar or Footer) */}
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute adminOnly={true}>
+            <AdminPage />
+          </ProtectedRoute>
+        }
+      />
 
-      <main className="min-h-[60vh]">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/shop" element={<PlaceholderPage title="Shop" />} />
-          <Route path="/product/:id" element={<PlaceholderPage title="Product Details" />} />
-          <Route path="/cart" element={<PlaceholderPage title="Cart" />} />
-          <Route path="/login" element={<PlaceholderPage title="Login" />} />
-          <Route path="/register" element={<PlaceholderPage title="Register" />} />
-          <Route path="/about" element={<PlaceholderPage title="About" />} />
-          <Route path="/contact" element={<PlaceholderPage title="Contact" />} />
-          <Route path="/wishlist" element={<PlaceholderPage title="Wishlist" />} />
-          <Route path="/collection" element={<PlaceholderPage title="Collections" />} />
-          <Route path="/space" element={<PlaceholderPage title="Our Spaces" />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
+      {/* Main consumer application layout wrapper */}
+      <Route
+        path="/*"
+        element={
+          <div className="flex flex-col min-h-screen">
+            <Navbar />
+            <CartDrawer />
+            <GlobalAIAssistant />
+            <main className="flex-grow">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/shop" element={<ShopPage />} />
+                <Route path="/shop/:categoryId" element={<ShopCategoryPage />} />
+                <Route path="/product/:id" element={<ProductDetailPage />} />
+                <Route path="/spaces" element={<SpacePage />} />
+                <Route path="/spaces/:spaceId" element={<SpaceDetailPage />} />
+                <Route path="/collections" element={<CollectionPage />} />
+                <Route path="/collections/:collectionId" element={<CollectionDetailPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/wishlist" element={<WishlistPage />} />
+                <Route path="/cart" element={<CartPage />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+                <Route
+                  path="/profile"
+                  element={
+                    <ProtectedRoute>
+                      <ProfilePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/checkout"
+                  element={
+                    <ProtectedRoute>
+                      <CheckoutPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/order-success/:orderId"
+                  element={
+                    <ProtectedRoute>
+                      <OrderSuccessPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/order/:orderId"
+                  element={
+                    <ProtectedRoute>
+                      <OrderDetailPage />
+                    </ProtectedRoute>
+                  }
+                />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        }
+      />
+    </Routes>
 
-      <Footer />
-    </div>
+    
+  
   )
 }
 
